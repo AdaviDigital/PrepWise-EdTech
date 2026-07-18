@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /student-dashboard.html
+Disallow: /parent-dashboard.html
+Disallow: /teacher-dashboard.html
+Disallow: /school-dashboard.html
+
+Sitemap: https://www.prepwise.ng/sitemap.xml

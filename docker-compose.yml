@@ -1,0 +1,65 @@
+version: "3.9"
+
+# One-command local preview of the FULL PrepWise stack:
+#   frontend (static site) → http://localhost:8080
+#   backend API            → http://localhost:4000  (docs at /api/v1/docs)
+#   Postgres + Redis run in the background for the API.
+#
+# Usage:
+#   docker compose up --build
+#   (first run only) docker compose exec api npm run seed
+#
+# Then open http://localhost:8080 and register/log in — the frontend is
+# already configured (js/api.js) to talk to http://localhost:4000/api/v1.
+
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - api
+
+  api:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      CLIENT_URL: http://localhost:8080
+      DATABASE_URL: postgresql://prepwise:prepwise@postgres:5432/prepwise?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: change-me-access-secret
+      JWT_REFRESH_SECRET: change-me-refresh-secret
+      # Add real keys here (or via `env_file: ./backend/.env` after copying
+      # backend/.env.example → backend/.env) to enable live OpenAI answers,
+      # Paystack/Flutterwave/Stripe checkout, SMTP email, etc. Everything
+      # works in a clearly-labeled "simulated" mode without them.
+    depends_on:
+      - postgres
+      - redis
+    command: sh -c "npx prisma migrate deploy && node src/server.js"
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prepwise
+      POSTGRES_PASSWORD: prepwise
+      POSTGRES_DB: prepwise
+    ports:
+      - "5432:5432"
+    volumes:
+      - prepwise_pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  prepwise_pgdata:

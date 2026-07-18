@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Planner — Daily &amp; Weekly Revision Timetables | PrepWise</title>
+<meta name="description" content="Generate a daily, weekly or exam-countdown study timetable with PrepWise's AI Study Planner, complete with Pomodoro sessions and reminder notifications.">
+<link rel="canonical" href="https://www.prepwise.ng/study-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Study Planner | PrepWise">
+<meta property="og:image" content="https://www.prepwise.ng/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<!-- BEGIN:header -->
+<header class="site-header">
+  <nav class="container nav" aria-label="Primary">
+    <a href="index.html" class="nav-logo" aria-label="PrepWise home">
+      <img src="images/logo-nav.png" alt="PrepWise logo" width="156" height="120" style="height:40px;width:auto;">
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <a href="#" data-mega-trigger="mega-ai" class="has-mega">AI Tools <span aria-hidden="true">▾</span></a>
+      <a href="#" data-mega-trigger="mega-exams" class="has-mega">Exams &amp; CBT <span aria-hidden="true">▾</span></a>
+      <a href="#" data-mega-trigger="mega-resources" class="has-mega">Resources <span aria-hidden="true">▾</span></a>
+      <a href="#" data-mega-trigger="mega-users" class="has-mega">For You <span aria-hidden="true">▾</span></a>
+
+      <a href="pricing.html">Pricing</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-ghost theme-toggle" aria-label="Toggle dark mode" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-raised);">🌙</button>
+      <a href="#" data-search-open aria-label="Search PrepWise" class="btn-ghost theme-toggle" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-raised);display:flex;align-items:center;justify-content:center;">🔎</a>
+
+      <span data-auth-state="guest" class="flex gap-1">
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </span>
+
+      <span data-auth-state="user" class="user-menu" style="display:none;">
+        <button class="user-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="user-avatar" data-user-initials>··</span>
+          <span data-user-firstname class="user-menu-name">Account</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="user-menu-panel">
+          <a href="#" data-dashboard-link>📊 My Dashboard</a>
+          <a href="pricing.html">💳 Billing</a>
+          <a href="notes.html">🗂️ My Notes</a>
+          <button type="button" data-logout>🚪 Log Out</button>
+        </div>
+      </span>
+
+      <button class="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Mega menus -->
+  <div class="mega" id="mega-ai">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Learn with AI</h5>
+        <a href="ai-study-assistant.html">AI Study Assistant</a>
+        <a href="homework-helper.html">AI Homework Helper</a>
+        <a href="exam-predictor.html">AI Exam Predictor</a>
+        <a href="study-planner.html">AI Study Planner</a>
+      </div>
+      <div class="mega-col">
+        <h5>Practice</h5>
+        <a href="cbt-exam-engine.html">CBT Exam Engine</a>
+        <a href="question-bank.html">Question Bank</a>
+        <a href="past-questions.html">Past Questions</a>
+        <a href="notes.html">AI Notes &amp; Flashcards</a>
+      </div>
+      <div class="mega-col">
+        <h5>Grow</h5>
+        <a href="gamification.html">Gamification &amp; Rewards</a>
+        <a href="video-learning.html">Video Learning</a>
+        <a href="digital-library.html">Digital Library</a>
+        <a href="community.html">Community</a>
+      </div>
+      <div class="mega-col">
+        <h5>Try it now</h5>
+        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">Ask the AI Tutor a question right now — bottom-left chat bubble.</p>
+        <a href="register.html" class="btn btn-teal btn-sm">Start free</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-exams">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Primary &amp; Secondary</h5>
+        <a href="cbt-exam-engine.html#common-entrance">Common Entrance</a>
+        <a href="cbt-exam-engine.html#bece">BECE</a>
+        <a href="cbt-exam-engine.html#waec">WAEC</a>
+        <a href="cbt-exam-engine.html#neco">NECO</a>
+      </div>
+      <div class="mega-col">
+        <h5>Admission</h5>
+        <a href="cbt-exam-engine.html#jamb">JAMB UTME</a>
+        <a href="cbt-exam-engine.html#post-utme">Post-UTME</a>
+        <a href="cbt-exam-engine.html#nabteb">NABTEB</a>
+      </div>
+      <div class="mega-col">
+        <h5>Tertiary &amp; Professional</h5>
+        <a href="cbt-exam-engine.html#tertiary">GST &amp; Semester Exams</a>
+        <a href="cbt-exam-engine.html#professional">ICAN, ACCA, PMP, CIPM</a>
+        <a href="cbt-exam-engine.html#international">IELTS, TOEFL, GRE, GMAT</a>
+      </div>
+      <div class="mega-col">
+        <h5>Question Bank</h5>
+        <a href="question-bank.html">Browse by subject</a>
+        <a href="past-questions.html">Browse by year</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-resources">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Library</h5>
+        <a href="digital-library.html">Books &amp; Worksheets</a>
+        <a href="past-questions.html">Past Questions Archive</a>
+        <a href="notes.html">Revision Notes</a>
+      </div>
+      <div class="mega-col">
+        <h5>Media</h5>
+        <a href="video-learning.html">Video Lessons</a>
+        <a href="video-learning.html#live">Live Classes</a>
+      </div>
+      <div class="mega-col">
+        <h5>Community</h5>
+        <a href="community.html">Discussion Forum</a>
+        <a href="community.html#groups">Study Groups</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="mega-col">
+        <h5>Support</h5>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-users">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Students</h5>
+        <a href="student-dashboard.html">Student Dashboard</a>
+        <a href="about.html#students">Primary, Secondary &amp; Tertiary</a>
+      </div>
+      <div class="mega-col">
+        <h5>Parents</h5>
+        <a href="parent-dashboard.html">Parent Dashboard</a>
+        <a href="about.html#parents">How PrepWise helps parents</a>
+      </div>
+      <div class="mega-col">
+        <h5>Teachers</h5>
+        <a href="teacher-dashboard.html">Teacher Dashboard</a>
+        <a href="about.html#teachers">Teaching tools</a>
+      </div>
+      <div class="mega-col">
+        <h5>Schools</h5>
+        <a href="school-dashboard.html">School Dashboard</a>
+        <a href="about.html#schools">Institution plans</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile panel -->
+  <div class="mobile-panel container">
+    <a href="index.html">Home</a>
+    <a href="ai-study-assistant.html">AI Study Assistant</a>
+    <a href="homework-helper.html">AI Homework Helper</a>
+    <a href="cbt-exam-engine.html">CBT Exam Engine</a>
+    <a href="question-bank.html">Question Bank</a>
+    <a href="past-questions.html">Past Questions</a>
+    <a href="exam-predictor.html">AI Exam Predictor</a>
+    <a href="study-planner.html">Study Planner</a>
+    <a href="digital-library.html">Digital Library</a>
+    <a href="video-learning.html">Video Learning</a>
+    <a href="notes.html">Notes &amp; Flashcards</a>
+    <a href="gamification.html">Gamification</a>
+    <a href="community.html">Community</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="blog.html">Blog</a>
+    <a href="student-dashboard.html">Student Dashboard</a>
+    <a href="parent-dashboard.html">Parent Dashboard</a>
+    <a href="teacher-dashboard.html">Teacher Dashboard</a>
+    <a href="school-dashboard.html">School Dashboard</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <div class="flex gap-1" data-auth-state="guest" style="margin-top:1rem;">
+      <a href="login.html" class="btn btn-outline btn-sm w-full">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm w-full">Get Started</a>
+    </div>
+    <div data-auth-state="user" style="display:none;margin-top:1rem;">
+      <a href="#" data-dashboard-link class="btn btn-primary btn-sm w-full" style="margin-bottom:.6rem;">📊 My Dashboard</a>
+      <button type="button" data-logout class="btn btn-outline btn-sm w-full">🚪 Log Out</button>
+    </div>
+  </div>
+</header>
+<!-- END:header -->
+<main id="main">
+
+  <section class="page-header container">
+    <nav class="breadcrumb"><a href="index.html">Home</a> / Tools / Study Planner</nav>
+    <span class="eyebrow"><span class="dot"></span> AI Study Planner</span>
+    <h1 style="max-width:20ch;">A revision plan that fits your life</h1>
+    <p class="lede">Daily timetables, weekly plans, exam countdowns and Pomodoro sessions — generated around your weak topics and available time.</p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div data-tabs>
+        <div class="tabs center" style="justify-content:center;">
+          <button class="tab-btn active" data-tab-target="daily">Daily</button>
+          <button class="tab-btn" data-tab-target="weekly">Weekly</button>
+          <button class="tab-btn" data-tab-target="countdown">Exam Countdown</button>
+        </div>
+
+        <div class="tab-panel active" data-tab-panel="daily">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Subject</th><th>Focus</th><th>Format</th></tr></thead>
+              <tbody>
+                <tr><td>6:00 – 6:25 AM</td><td>Mathematics</td><td>Quadratic Equations</td><td>Pomodoro (25 min)</td></tr>
+                <tr><td>6:30 – 6:55 AM</td><td>English</td><td>Comprehension Practice</td><td>Pomodoro (25 min)</td></tr>
+                <tr><td>4:00 – 4:30 PM</td><td>Physics</td><td>Waves &amp; Optics</td><td>AI Tutor Session</td></tr>
+                <tr><td>4:30 – 5:00 PM</td><td>Chemistry</td><td>Weak topic: Electrolysis</td><td>Quiz + Flashcards</td></tr>
+                <tr><td>7:00 – 7:30 PM</td><td>Mock CBT</td><td>Mixed subjects (10 Qs)</td><td>Timed CBT</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="weekly">
+          <div class="grid g-4">
+            <div class="card"><h4>Mon &amp; Thu</h4><p>Mathematics + Physics deep-dive, 90 minutes each.</p></div>
+            <div class="card"><h4>Tue &amp; Fri</h4><p>English + Chemistry, with a 20-question quiz to close.</p></div>
+            <div class="card"><h4>Wed &amp; Sat</h4><p>Weak-topic catch-up, chosen automatically by the AI.</p></div>
+            <div class="card"><h4>Sunday</h4><p>Full timed mock CBT + weekly progress review.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tab-panel="countdown">
+          <div class="card center" style="max-width:480px;margin-inline:auto;">
+            <span class="badge blue">JAMB UTME 2027</span>
+            <div style="font-family:var(--font-mono);font-size:3rem;font-weight:700;margin:.8rem 0;"><span data-countdown="2027-04-10">0</span></div>
+            <p class="text-muted">days remaining — plan auto-intensifies in the final 30 days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow"><span class="dot"></span> Features</span>
+        <h2>Plans that adjust themselves</h2>
+      </div>
+      <div class="grid g-4">
+        <div class="card"><div class="card-icon">📅</div><h4>Daily Timetable</h4><p>A realistic day plan, rebuilt every morning.</p></div>
+        <div class="card"><div class="card-icon teal">🗓️</div><h4>Weekly &amp; Monthly Plans</h4><p>Zoom out to see the whole term at a glance.</p></div>
+        <div class="card"><div class="card-icon amber">⏳</div><h4>Exam Countdown</h4><p>Automatic intensification as exam day approaches.</p></div>
+        <div class="card"><div class="card-icon">🍅</div><h4>Pomodoro Sessions</h4><p>Focused 25-minute blocks with built-in breaks.</p></div>
+        <div class="card"><div class="card-icon teal">🔔</div><h4>Reminder Notifications</h4><p>Gentle nudges by push, email or WhatsApp.</p></div>
+        <div class="card"><div class="card-icon amber">🔁</div><h4>Revision Planner</h4><p>Spaced repetition brings old topics back at the right time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-band center">
+        <h2>Build your personalised study plan</h2>
+        <a href="register.html" class="btn btn-white btn-lg" style="margin-top:1rem;">Get Started Free</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- BEGIN:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="images/logo-nav.png" alt="PrepWise" class="footer-logo">
+        <p style="max-width:32ch;">Nigeria's AI-powered study assistant and examination success platform — for primary, secondary and tertiary students.</p>
+        <div class="social-row">
+          <a href="https://facebook.com" aria-label="PrepWise on Facebook" target="_blank" rel="noopener">f</a>
+          <a href="https://twitter.com" aria-label="PrepWise on X" target="_blank" rel="noopener">𝕏</a>
+          <a href="https://instagram.com" aria-label="PrepWise on Instagram" target="_blank" rel="noopener">ig</a>
+          <a href="https://youtube.com" aria-label="PrepWise on YouTube" target="_blank" rel="noopener">▶</a>
+        </div>
+      </div>
+      <div>
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="ai-study-assistant.html">AI Study Assistant</a></li>
+          <li><a href="homework-helper.html">Homework Helper</a></li>
+          <li><a href="cbt-exam-engine.html">CBT Exam Engine</a></li>
+          <li><a href="exam-predictor.html">AI Exam Predictor</a></li>
+          <li><a href="study-planner.html">Study Planner</a></li>
+          <li><a href="gamification.html">Gamification</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="question-bank.html">Question Bank</a></li>
+          <li><a href="past-questions.html">Past Questions</a></li>
+          <li><a href="digital-library.html">Digital Library</a></li>
+          <li><a href="video-learning.html">Video Learning</a></li>
+          <li><a href="notes.html">Notes &amp; Flashcards</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Portals</h5>
+        <ul>
+          <li><a href="student-dashboard.html">Student Dashboard</a></li>
+          <li><a href="parent-dashboard.html">Parent Dashboard</a></li>
+          <li><a href="teacher-dashboard.html">Teacher Dashboard</a></li>
+          <li><a href="school-dashboard.html">School Dashboard</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Log In</a></li>
+          <li><a href="register.html">Create Account</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="footer-year">2026</span> PrepWise. All rights reserved. Built for Nigeria, ready for Africa.</span>
+      <span class="flex gap-2" style="flex-wrap:wrap;">
+        <a href="contact.html">Privacy Policy</a>
+        <a href="contact.html">Terms of Service</a>
+        <a href="contact.html">Data Protection (NDPA)</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- Search modal -->
+<div class="search-modal" id="search-modal">
+  <div class="search-modal-inner">
+    <div class="flex items-center gap-2" style="padding:1rem 1.2rem;border-bottom:1px solid var(--border);">
+      <span aria-hidden="true">🔎</span>
+      <input type="text" placeholder="Search subjects, exams, dashboards… (⌘K)" aria-label="Search PrepWise" style="flex:1;border:none;background:none;font-size:1rem;color:var(--text);outline:none;">
+      <button data-search-close class="btn-ghost" style="border:none;background:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted);" aria-label="Close search">✕</button>
+    </div>
+    <div class="search-results"></div>
+  </div>
+</div>
+
+<!-- AI Chat widget -->
+<div class="ai-chat-bubble">
+  <button aria-label="Open AI Study Assistant chat">💬</button>
+</div>
+<div class="ai-chat-panel" id="ai-chat-panel">
+  <div class="ai-chat-head">
+    <div class="flex items-center gap-1">
+      <span style="width:10px;height:10px;border-radius:50%;background:var(--teal-400);display:inline-block;"></span>
+      <strong>PrepWise AI Tutor</strong>
+    </div>
+    <button data-chat-close aria-label="Close chat" style="border:none;background:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+  </div>
+  <div class="ai-chat-body">
+    <div class="ai-msg ai">Hi! I'm your PrepWise AI Study Assistant 👋 Ask me to explain a concept, solve a problem, or build you a study plan. (Live demo preview)</div>
+  </div>
+  <form class="ai-chat-form">
+    <input type="text" placeholder="Ask about WAEC, JAMB, a topic…" aria-label="Message the AI tutor">
+    <button type="submit" aria-label="Send message">➤</button>
+  </form>
+</div>
+
+<style>
+  .search-modal{ position:fixed; inset:0; background:rgba(6,10,30,.55); backdrop-filter:blur(4px); z-index:300; display:none; align-items:flex-start; justify-content:center; padding-top:10vh; }
+  .search-modal.open{ display:flex; }
+  .search-modal-inner{ background:var(--bg-raised); width:min(560px,92vw); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-lg); max-height:70vh; display:flex; flex-direction:column; }
+  .search-results{ overflow-y:auto; }
+  .search-result{ display:flex; justify-content:space-between; align-items:center; padding:.9rem 1.2rem; border-bottom:1px solid var(--border); font-weight:600; font-size:.92rem; }
+  .search-result:hover{ background:var(--mist-100); }
+
+  .ai-chat-panel{ position:fixed; bottom:5.6rem; left:1.6rem; width:min(340px,88vw); height:440px; background:var(--bg-raised); border:1px solid var(--border); border-radius:var(--r-lg); box-shadow:var(--shadow-lg); z-index:95; display:flex; flex-direction:column; overflow:hidden; opacity:0; transform:translateY(12px) scale(.98); pointer-events:none; transition:.22s var(--ease); }
+  .ai-chat-panel.open{ opacity:1; transform:none; pointer-events:auto; }
+  .ai-chat-head{ background:linear-gradient(120deg,var(--navy-900),var(--blue-600)); color:#fff; padding:.9rem 1.1rem; display:flex; justify-content:space-between; align-items:center; }
+  .ai-chat-body{ flex:1; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:.6rem; background:var(--bg-alt); }
+  .ai-msg{ padding:.6rem .85rem; border-radius:var(--r-md); font-size:.86rem; max-width:85%; line-height:1.45; }
+  .ai-msg.ai{ background:var(--bg-raised); border:1px solid var(--border); align-self:flex-start; border-bottom-left-radius:2px; }
+  .ai-msg.user{ background:var(--blue-600); color:#fff; align-self:flex-end; border-bottom-right-radius:2px; }
+  .ai-chat-form{ display:flex; border-top:1px solid var(--border); }
+  .ai-chat-form input{ flex:1; border:none; padding:.85rem 1rem; font-size:.86rem; background:var(--bg-raised); color:var(--text); outline:none; }
+  .ai-chat-form button{ width:52px; border:none; background:var(--blue-600); color:#fff; cursor:pointer; font-size:1rem; }
+  @media (max-width:640px){ .ai-chat-bubble{ left:1rem; bottom:1rem; } .ai-chat-panel{ left:1rem; bottom:4.8rem; } }
+</style>
+<script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+<!-- END:footer -->
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

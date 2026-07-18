@@ -1,0 +1,193 @@
+<header class="site-header">
+  <nav class="container nav" aria-label="Primary">
+    <a href="index.html" class="nav-logo" aria-label="PrepWise home">
+      <img src="images/logo-nav.png" alt="PrepWise logo" width="156" height="120" style="height:40px;width:auto;">
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <a href="#" data-mega-trigger="mega-ai" class="has-mega">AI Tools <span aria-hidden="true">▾</span></a>
+      <a href="#" data-mega-trigger="mega-exams" class="has-mega">Exams &amp; CBT <span aria-hidden="true">▾</span></a>
+      <a href="#" data-mega-trigger="mega-resources" class="has-mega">Resources <span aria-hidden="true">▾</span></a>
+      <a href="#" data-mega-trigger="mega-users" class="has-mega">For You <span aria-hidden="true">▾</span></a>
+
+      <a href="pricing.html">Pricing</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-ghost theme-toggle" aria-label="Toggle dark mode" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-raised);">🌙</button>
+      <a href="#" data-search-open aria-label="Search PrepWise" class="btn-ghost theme-toggle" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-raised);display:flex;align-items:center;justify-content:center;">🔎</a>
+
+      <span data-auth-state="guest" class="flex gap-1">
+        <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </span>
+
+      <span data-auth-state="user" class="user-menu" style="display:none;">
+        <button class="user-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="user-avatar" data-user-initials>··</span>
+          <span data-user-firstname class="user-menu-name">Account</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="user-menu-panel">
+          <a href="#" data-dashboard-link>📊 My Dashboard</a>
+          <a href="pricing.html">💳 Billing</a>
+          <a href="notes.html">🗂️ My Notes</a>
+          <button type="button" data-logout>🚪 Log Out</button>
+        </div>
+      </span>
+
+      <button class="nav-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Mega menus -->
+  <div class="mega" id="mega-ai">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Learn with AI</h5>
+        <a href="ai-study-assistant.html">AI Study Assistant</a>
+        <a href="homework-helper.html">AI Homework Helper</a>
+        <a href="exam-predictor.html">AI Exam Predictor</a>
+        <a href="study-planner.html">AI Study Planner</a>
+      </div>
+      <div class="mega-col">
+        <h5>Practice</h5>
+        <a href="cbt-exam-engine.html">CBT Exam Engine</a>
+        <a href="question-bank.html">Question Bank</a>
+        <a href="past-questions.html">Past Questions</a>
+        <a href="notes.html">AI Notes &amp; Flashcards</a>
+      </div>
+      <div class="mega-col">
+        <h5>Grow</h5>
+        <a href="gamification.html">Gamification &amp; Rewards</a>
+        <a href="video-learning.html">Video Learning</a>
+        <a href="digital-library.html">Digital Library</a>
+        <a href="community.html">Community</a>
+      </div>
+      <div class="mega-col">
+        <h5>Try it now</h5>
+        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">Ask the AI Tutor a question right now — bottom-left chat bubble.</p>
+        <a href="register.html" class="btn btn-teal btn-sm">Start free</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-exams">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Primary &amp; Secondary</h5>
+        <a href="cbt-exam-engine.html#common-entrance">Common Entrance</a>
+        <a href="cbt-exam-engine.html#bece">BECE</a>
+        <a href="cbt-exam-engine.html#waec">WAEC</a>
+        <a href="cbt-exam-engine.html#neco">NECO</a>
+      </div>
+      <div class="mega-col">
+        <h5>Admission</h5>
+        <a href="cbt-exam-engine.html#jamb">JAMB UTME</a>
+        <a href="cbt-exam-engine.html#post-utme">Post-UTME</a>
+        <a href="cbt-exam-engine.html#nabteb">NABTEB</a>
+      </div>
+      <div class="mega-col">
+        <h5>Tertiary &amp; Professional</h5>
+        <a href="cbt-exam-engine.html#tertiary">GST &amp; Semester Exams</a>
+        <a href="cbt-exam-engine.html#professional">ICAN, ACCA, PMP, CIPM</a>
+        <a href="cbt-exam-engine.html#international">IELTS, TOEFL, GRE, GMAT</a>
+      </div>
+      <div class="mega-col">
+        <h5>Question Bank</h5>
+        <a href="question-bank.html">Browse by subject</a>
+        <a href="past-questions.html">Browse by year</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-resources">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Library</h5>
+        <a href="digital-library.html">Books &amp; Worksheets</a>
+        <a href="past-questions.html">Past Questions Archive</a>
+        <a href="notes.html">Revision Notes</a>
+      </div>
+      <div class="mega-col">
+        <h5>Media</h5>
+        <a href="video-learning.html">Video Lessons</a>
+        <a href="video-learning.html#live">Live Classes</a>
+      </div>
+      <div class="mega-col">
+        <h5>Community</h5>
+        <a href="community.html">Discussion Forum</a>
+        <a href="community.html#groups">Study Groups</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="mega-col">
+        <h5>Support</h5>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-users">
+    <div class="container mega-grid">
+      <div class="mega-col">
+        <h5>Students</h5>
+        <a href="student-dashboard.html">Student Dashboard</a>
+        <a href="about.html#students">Primary, Secondary &amp; Tertiary</a>
+      </div>
+      <div class="mega-col">
+        <h5>Parents</h5>
+        <a href="parent-dashboard.html">Parent Dashboard</a>
+        <a href="about.html#parents">How PrepWise helps parents</a>
+      </div>
+      <div class="mega-col">
+        <h5>Teachers</h5>
+        <a href="teacher-dashboard.html">Teacher Dashboard</a>
+        <a href="about.html#teachers">Teaching tools</a>
+      </div>
+      <div class="mega-col">
+        <h5>Schools</h5>
+        <a href="school-dashboard.html">School Dashboard</a>
+        <a href="about.html#schools">Institution plans</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile panel -->
+  <div class="mobile-panel container">
+    <a href="index.html">Home</a>
+    <a href="ai-study-assistant.html">AI Study Assistant</a>
+    <a href="homework-helper.html">AI Homework Helper</a>
+    <a href="cbt-exam-engine.html">CBT Exam Engine</a>
+    <a href="question-bank.html">Question Bank</a>
+    <a href="past-questions.html">Past Questions</a>
+    <a href="exam-predictor.html">AI Exam Predictor</a>
+    <a href="study-planner.html">Study Planner</a>
+    <a href="digital-library.html">Digital Library</a>
+    <a href="video-learning.html">Video Learning</a>
+    <a href="notes.html">Notes &amp; Flashcards</a>
+    <a href="gamification.html">Gamification</a>
+    <a href="community.html">Community</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="blog.html">Blog</a>
+    <a href="student-dashboard.html">Student Dashboard</a>
+    <a href="parent-dashboard.html">Parent Dashboard</a>
+    <a href="teacher-dashboard.html">Teacher Dashboard</a>
+    <a href="school-dashboard.html">School Dashboard</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <div class="flex gap-1" data-auth-state="guest" style="margin-top:1rem;">
+      <a href="login.html" class="btn btn-outline btn-sm w-full">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm w-full">Get Started</a>
+    </div>
+    <div data-auth-state="user" style="display:none;margin-top:1rem;">
+      <a href="#" data-dashboard-link class="btn btn-primary btn-sm w-full" style="margin-bottom:.6rem;">📊 My Dashboard</a>
+      <button type="button" data-logout class="btn btn-outline btn-sm w-full">🚪 Log Out</button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,777 @@
+// ============================================================
+// PrepWise — Prisma Schema (PostgreSQL / Neon)
+// Nigeria's AI-Powered Study Assistant & Examination Platform
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------------------------------------
+// ENUMS
+// ------------------------------------------------------------
+
+enum Role {
+  STUDENT
+  PARENT
+  TEACHER
+  SCHOOL_ADMIN
+  ADMIN
+}
+
+enum EducationLevel {
+  PRIMARY
+  SECONDARY
+  TERTIARY
+  PROFESSIONAL
+}
+
+enum ExamBody {
+  COMMON_ENTRANCE
+  BECE
+  WAEC
+  NECO
+  NABTEB
+  JAMB_UTME
+  POST_UTME
+  GST
+  SEMESTER
+  ICAN
+  ACCA
+  PMP
+  CIPM
+  NIM
+  IELTS
+  TOEFL
+  GRE
+  GMAT
+  OTHER
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum QuestionType {
+  MCQ
+  THEORY
+  TRUE_FALSE
+  FILL_BLANK
+}
+
+enum ExamStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  SUBMITTED
+  GRADED
+  EXPIRED
+}
+
+enum PlanTier {
+  FREE
+  BASIC
+  PREMIUM
+  SCHOOL
+  ENTERPRISE
+}
+
+enum BillingCycle {
+  MONTHLY
+  ANNUAL
+  TERM
+  CUSTOM
+}
+
+enum PaymentProvider {
+  PAYSTACK
+  FLUTTERWAVE
+  STRIPE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESSFUL
+  FAILED
+  REFUNDED
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+  WHATSAPP
+  PUSH
+  IN_APP
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENT
+  FAILED
+  READ
+}
+
+enum AiInteractionType {
+  CHAT
+  HOMEWORK_HELP
+  ESSAY_CHECK
+  FLASHCARD_GEN
+  NOTE_SUMMARY
+  STUDY_PLAN
+  EXAM_PREDICTION
+  DIAGRAM
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum ResourceType {
+  BOOK
+  PAST_QUESTION
+  REVISION_NOTE
+  SLIDE
+  WORKSHEET
+}
+
+// ------------------------------------------------------------
+// CORE IDENTITY
+// ------------------------------------------------------------
+
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  phone             String?   @unique
+  passwordHash      String?
+  firstName         String
+  lastName          String
+  role              Role      @default(STUDENT)
+  level             EducationLevel?
+  avatarUrl         String?
+  isEmailVerified   Boolean   @default(false)
+  isPhoneVerified   Boolean   @default(false)
+  twoFactorEnabled  Boolean   @default(false)
+  twoFactorSecret   String?
+  googleId          String?   @unique
+  microsoftId       String?   @unique
+  state             String?
+  school            School?   @relation("SchoolStudents", fields: [schoolId], references: [id])
+  schoolId          String?
+  isActive          Boolean   @default(true)
+  lastLoginAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  studentProfile     StudentProfile?
+  teacherProfile      TeacherProfile?
+  parentLinks         ParentStudent[]      @relation("ParentUser")
+  childLinks          ParentStudent[]      @relation("StudentUser")
+  refreshTokens       RefreshToken[]
+  examAttempts        ExamAttempt[]
+  studyPlans          StudyPlan[]
+  notes               Note[]
+  flashcardDecks       FlashcardDeck[]
+  gamificationProfile  GamificationProfile?
+  userBadges           UserBadge[]
+  aiInteractions       AiInteraction[]
+  communityPosts       CommunityPost[]
+  communityComments    CommunityComment[]
+  groupMemberships     StudyGroupMember[]
+  subscriptions        Subscription[]
+  payments             Payment[]
+  notifications        Notification[]
+  supportTickets        SupportTicket[]     @relation("TicketOwner")
+  assignedTickets       SupportTicket[]     @relation("TicketAgent")
+  blogPosts             BlogPost[]
+  auditLogs             AuditLog[]
+  createdQuestions       Question[]         @relation("QuestionAuthor")
+  createdExams            Exam[]            @relation("ExamCreator")
+  createdAssignments      Assignment[]      @relation("AssignmentCreator")
+
+  @@index([schoolId])
+  @@index([role])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  expiresAt DateTime
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model StudentProfile {
+  id               String   @id @default(uuid())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           String   @unique
+  currentClass     String?
+  targetExams      ExamBody[]
+  targetScore      Int?
+  examYear         Int?
+  onboardingDone   Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model TeacherProfile {
+  id            String   @id @default(uuid())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String   @unique
+  subjects      Subject[] @relation("TeacherSubjects")
+  bio           String?
+  yearsExperience Int?
+  createdAt     DateTime @default(now())
+}
+
+model ParentStudent {
+  id         String   @id @default(uuid())
+  parent     User     @relation("ParentUser", fields: [parentId], references: [id], onDelete: Cascade)
+  parentId   String
+  student    User     @relation("StudentUser", fields: [studentId], references: [id], onDelete: Cascade)
+  studentId  String
+  relationship String @default("Parent")
+  createdAt  DateTime @default(now())
+
+  @@unique([parentId, studentId])
+}
+
+// ------------------------------------------------------------
+// SCHOOLS
+// ------------------------------------------------------------
+
+model School {
+  id            String   @id @default(uuid())
+  name          String
+  slug          String   @unique
+  state         String?
+  address       String?
+  contactEmail  String?
+  contactPhone  String?
+  logoUrl       String?
+  planTier      PlanTier @default(FREE)
+  isVerified    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  students      User[]   @relation("SchoolStudents")
+  classes       SchoolClass[]
+
+  @@index([state])
+}
+
+model SchoolClass {
+  id        String   @id @default(uuid())
+  school    School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolId  String
+  name      String   // e.g. "SS2 Science A"
+  level     EducationLevel
+  createdAt DateTime @default(now())
+
+  @@index([schoolId])
+}
+
+// ------------------------------------------------------------
+// CURRICULUM: SUBJECTS, TOPICS, QUESTIONS
+// ------------------------------------------------------------
+
+model Subject {
+  id         String   @id @default(uuid())
+  name       String   @unique
+  slug       String   @unique
+  level      EducationLevel[]
+  iconKey    String?
+  createdAt  DateTime @default(now())
+
+  topics     Topic[]
+  questions  Question[]
+  teachers   TeacherProfile[] @relation("TeacherSubjects")
+  videos     Video[]
+  resources  LibraryResource[]
+  exams      Exam[]
+}
+
+model Topic {
+  id         String   @id @default(uuid())
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  subjectId  String
+  name       String
+  slug       String
+  createdAt  DateTime @default(now())
+
+  questions  Question[]
+  notes      Note[]
+
+  @@unique([subjectId, slug])
+  @@index([subjectId])
+}
+
+model Question {
+  id            String       @id @default(uuid())
+  subject       Subject      @relation(fields: [subjectId], references: [id])
+  subjectId     String
+  topic         Topic?       @relation(fields: [topicId], references: [id])
+  topicId       String?
+  examBody      ExamBody?
+  examYear      Int?
+  type          QuestionType @default(MCQ)
+  difficulty    Difficulty   @default(MEDIUM)
+  prompt        String
+  options       Json?        // [{ key: "A", text: "..." }, ...] for MCQ
+  correctAnswer String       // option key or theory model answer
+  explanation   String?
+  imageUrl      String?
+  tags          String[]
+  isPublished   Boolean      @default(true)
+  author        User?        @relation("QuestionAuthor", fields: [authorId], references: [id])
+  authorId      String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  examQuestions ExamQuestion[]
+  responses     ExamResponse[]
+
+  @@index([subjectId, examBody, difficulty])
+  @@index([topicId])
+}
+
+// ------------------------------------------------------------
+// CBT EXAM ENGINE
+// ------------------------------------------------------------
+
+model Exam {
+  id             String     @id @default(uuid())
+  title          String
+  examBody       ExamBody
+  subject        Subject?   @relation(fields: [subjectId], references: [id])
+  subjectId      String?
+  durationMins   Int        @default(60)
+  totalMarks     Int        @default(100)
+  isRandomized   Boolean    @default(true)
+  isPublished    Boolean    @default(true)
+  createdBy      User?      @relation("ExamCreator", fields: [createdById], references: [id])
+  createdById    String?
+  createdAt      DateTime   @default(now())
+
+  examQuestions  ExamQuestion[]
+  attempts       ExamAttempt[]
+
+  @@index([examBody])
+}
+
+model ExamQuestion {
+  id         String   @id @default(uuid())
+  exam       Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  examId     String
+  question   Question @relation(fields: [questionId], references: [id])
+  questionId String
+  order      Int      @default(0)
+  marks      Int      @default(1)
+
+  @@unique([examId, questionId])
+  @@index([examId])
+}
+
+model ExamAttempt {
+  id           String      @id @default(uuid())
+  exam         Exam        @relation(fields: [examId], references: [id])
+  examId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  status       ExamStatus  @default(NOT_STARTED)
+  startedAt    DateTime?
+  submittedAt  DateTime?
+  score        Int?
+  totalMarks   Int?
+  percentage   Float?
+  timeSpentSec Int?
+  createdAt    DateTime    @default(now())
+
+  responses    ExamResponse[]
+
+  @@index([userId])
+  @@index([examId])
+}
+
+model ExamResponse {
+  id            String       @id @default(uuid())
+  attempt       ExamAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  attemptId     String
+  question      Question     @relation(fields: [questionId], references: [id])
+  questionId    String
+  selectedAnswer String?
+  isCorrect      Boolean?
+  marksAwarded   Int?
+  isFlagged      Boolean     @default(false)
+  answeredAt     DateTime?
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId])
+}
+
+// ------------------------------------------------------------
+// STUDY PLANNER / NOTES / FLASHCARDS / LIBRARY / VIDEO
+// ------------------------------------------------------------
+
+model StudyPlan {
+  id          String   @id @default(uuid())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  title       String
+  examBody    ExamBody?
+  targetDate  DateTime?
+  createdAt   DateTime @default(now())
+
+  tasks       StudyTask[]
+
+  @@index([userId])
+}
+
+model StudyTask {
+  id          String    @id @default(uuid())
+  plan        StudyPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  planId      String
+  title       String
+  subjectName String?
+  scheduledAt DateTime
+  durationMins Int      @default(25)
+  isPomodoro  Boolean   @default(false)
+  isDone      Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  @@index([planId])
+}
+
+model Note {
+  id         String   @id @default(uuid())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  topic      Topic?   @relation(fields: [topicId], references: [id])
+  topicId    String?
+  title      String
+  content    String
+  isAiGenerated Boolean @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+}
+
+model FlashcardDeck {
+  id         String   @id @default(uuid())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  title      String
+  createdAt  DateTime @default(now())
+
+  cards      Flashcard[]
+
+  @@index([userId])
+}
+
+model Flashcard {
+  id        String        @id @default(uuid())
+  deck      FlashcardDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  deckId    String
+  front     String
+  back      String
+  lastReviewedAt DateTime?
+  nextReviewAt   DateTime?
+  createdAt DateTime      @default(now())
+
+  @@index([deckId])
+}
+
+model LibraryResource {
+  id          String       @id @default(uuid())
+  subject     Subject?     @relation(fields: [subjectId], references: [id])
+  subjectId   String?
+  type        ResourceType
+  title       String
+  description String?
+  fileUrl     String
+  thumbnailUrl String?
+  examBody    ExamBody?
+  examYear    Int?
+  downloadCount Int        @default(0)
+  createdAt   DateTime     @default(now())
+
+  @@index([subjectId, type])
+}
+
+model Video {
+  id           String   @id @default(uuid())
+  subject      Subject? @relation(fields: [subjectId], references: [id])
+  subjectId    String?
+  title        String
+  description  String?
+  videoUrl     String
+  thumbnailUrl String?
+  durationSec  Int?
+  isLive       Boolean  @default(false)
+  scheduledAt  DateTime?
+  createdAt    DateTime @default(now())
+
+  @@index([subjectId])
+}
+
+// ------------------------------------------------------------
+// GAMIFICATION
+// ------------------------------------------------------------
+
+model GamificationProfile {
+  id            String   @id @default(uuid())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String   @unique
+  xp            Int      @default(0)
+  level         Int      @default(1)
+  coins         Int      @default(0)
+  currentStreak Int      @default(0)
+  longestStreak Int      @default(0)
+  lastActiveDate DateTime?
+  updatedAt     DateTime @updatedAt
+}
+
+model Badge {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  name        String
+  description String
+  iconKey     String?
+  createdAt   DateTime @default(now())
+
+  userBadges  UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(uuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  badgeId   String
+  earnedAt  DateTime @default(now())
+
+  @@unique([userId, badgeId])
+}
+
+// ------------------------------------------------------------
+// COMMUNITY
+// ------------------------------------------------------------
+
+model CommunityPost {
+  id         String   @id @default(uuid())
+  author     User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId   String
+  title      String
+  body       String
+  subjectTag String?
+  isAnswered Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  comments   CommunityComment[]
+
+  @@index([authorId])
+}
+
+model CommunityComment {
+  id         String        @id @default(uuid())
+  post       CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId     String
+  author     User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId   String
+  body       String
+  createdAt  DateTime      @default(now())
+
+  @@index([postId])
+}
+
+model StudyGroup {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  isPrivate   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  members     StudyGroupMember[]
+}
+
+model StudyGroupMember {
+  id        String     @id @default(uuid())
+  group     StudyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  groupId   String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  joinedAt  DateTime   @default(now())
+
+  @@unique([groupId, userId])
+}
+
+// ------------------------------------------------------------
+// BLOG
+// ------------------------------------------------------------
+
+model BlogPost {
+  id          String   @id @default(uuid())
+  author      User?    @relation(fields: [authorId], references: [id])
+  authorId    String?
+  title       String
+  slug        String   @unique
+  excerpt     String?
+  content     String
+  category    String?
+  coverImageUrl String?
+  isPublished Boolean  @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ------------------------------------------------------------
+// BILLING & PAYMENTS
+// ------------------------------------------------------------
+
+model Plan {
+  id            String       @id @default(uuid())
+  tier          PlanTier     @unique
+  name          String
+  priceMonthly  Int          // in kobo
+  priceAnnual   Int          // in kobo
+  features      String[]
+  createdAt     DateTime     @default(now())
+
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id            String       @id @default(uuid())
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String
+  plan          Plan         @relation(fields: [planId], references: [id])
+  planId        String
+  billingCycle  BillingCycle @default(MONTHLY)
+  isActive      Boolean      @default(true)
+  startedAt     DateTime     @default(now())
+  expiresAt     DateTime?
+  cancelledAt   DateTime?
+
+  payments      Payment[]
+
+  @@index([userId])
+}
+
+model Payment {
+  id             String          @id @default(uuid())
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         String
+  subscription   Subscription?   @relation(fields: [subscriptionId], references: [id])
+  subscriptionId String?
+  provider       PaymentProvider
+  reference      String          @unique
+  amount         Int             // in kobo
+  currency       String          @default("NGN")
+  status         PaymentStatus   @default(PENDING)
+  couponCode     String?
+  metadata       Json?
+  createdAt      DateTime        @default(now())
+  verifiedAt     DateTime?
+
+  @@index([userId])
+  @@index([reference])
+}
+
+// ------------------------------------------------------------
+// NOTIFICATIONS
+// ------------------------------------------------------------
+
+model Notification {
+  id         String              @id @default(uuid())
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  channel    NotificationChannel
+  title      String
+  body       String
+  status     NotificationStatus  @default(QUEUED)
+  readAt     DateTime?
+  createdAt  DateTime            @default(now())
+
+  @@index([userId])
+}
+
+// ------------------------------------------------------------
+// AI INTERACTIONS (audit + personalization signal)
+// ------------------------------------------------------------
+
+model AiInteraction {
+  id          String            @id @default(uuid())
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  type        AiInteractionType
+  prompt      String
+  response    String
+  subjectTag  String?
+  tokensUsed  Int?
+  createdAt   DateTime          @default(now())
+
+  @@index([userId, type])
+}
+
+// ------------------------------------------------------------
+// SUPPORT
+// ------------------------------------------------------------
+
+model SupportTicket {
+  id          String       @id @default(uuid())
+  owner       User         @relation("TicketOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId     String
+  agent       User?        @relation("TicketAgent", fields: [agentId], references: [id])
+  agentId     String?
+  subject     String
+  message     String
+  status      TicketStatus @default(OPEN)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+// ------------------------------------------------------------
+// ASSIGNMENTS (teacher-facing)
+// ------------------------------------------------------------
+
+model Assignment {
+  id          String   @id @default(uuid())
+  title       String
+  instructions String
+  dueDate     DateTime?
+  createdBy   User     @relation("AssignmentCreator", fields: [createdById], references: [id])
+  createdById String
+  createdAt   DateTime @default(now())
+}
+
+// ------------------------------------------------------------
+// AUDIT LOG (security)
+// ------------------------------------------------------------
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  user       User?    @relation(fields: [userId], references: [id])
+  userId     String?
+  action     String
+  ipAddress  String?
+  userAgent  String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+}
